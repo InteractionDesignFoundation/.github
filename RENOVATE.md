@@ -57,7 +57,7 @@ Additional presets on top:
 
 | Preset | Effect |
 | --- | --- |
-| `helpers:pinGitHubActionDigestsToSemver` | Actions are pinned to the SHA of an exact version (`# v2.1.0`), not of a floating tag (`# v2`). A new release is then a minor or patch update that automerges, instead of a digest update that needs a manual merge. |
+| `helpers:pinGitHubActionDigestsToSemver` | Actions are pinned to the SHA of an exact version (`# v2.1.0`), not of a floating tag (`# v2`). A new release is then a minor or patch update with a readable version and a release date. |
 | `group:allNonMajor` | One PR per scheduled run for all non major updates. |
 | `:separateMultipleMajorReleases` | One PR per intermediate major version (e.g. v1 to v2, v2 to v3 separately). |
 | `:combinePatchMinorReleases` | Patch and minor for the same package combined. |
@@ -80,7 +80,8 @@ Top level options:
 | `commitBodyTable` | `true` | Update table in commit body. |
 | `platformAutomerge` | `true` | Use GitHub native merge, fall back to Renovate. |
 | `prBodyTemplate` | custom Handlebars template | Renders the default sections (header, table, warnings, notes, changelogs, configDescription, controls) and adds an IxDF docs link plus a security review reminder near the top of every PR. Replaces the old `prFooter`. |
-| `packageRules`: Docker digests | `automerge: true` | Same tag, rebuilt image. Merged once tests pass. Digest updates of GitHub Actions stay manual, because a re-pointed tag is a classic supply chain attack. |
+| `packageRules`: Docker digests | `automerge: true` | Same tag, rebuilt image. Merged once tests pass. |
+| `packageRules`: GitHub Actions digests | `automerge: true` for floating tags | A floating tag (`# v2`) moves with every release, so its digest updates are merged once tests pass. A digest update of an exact version (`# v2.1.0`) stays manual: such a tag must never move, and a re-pointed one is a classic supply chain attack. |
 | `packageRules`: GitHub Actions, minor and patch | `minimumReleaseAge: "3 days"` | Malware window before the automerge. |
 | `rangeStrategy` | `"replace"` | PR only when new version falls outside `composer.json` constraint. |
 | `rollbackPrs` | `true` | If a package is revoked, downgrade PR opens. |
