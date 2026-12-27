@@ -3,6 +3,7 @@
   "description": "Default Renovate config for InteractionDesignFoundation repositories. Security-critical defaults: config:best-practices preset, OSV vulnerability alerts, pinned Docker and GitHub Action digests, weekly lockfile maintenance, sequential major release PRs, non-office-hours schedule.",
   "extends": [
     "config:best-practices",
+    "helpers:pinGitHubActionDigestsToSemver",
     "group:allNonMajor",
     ":separateMultipleMajorReleases",
     ":combinePatchMinorReleases",
@@ -14,6 +15,20 @@
     ":gitSignOff",
     ":label(dependencies)",
     "schedule:nonOfficeHours"
+  ],
+  "packageRules": [
+    {
+      "description": "Docker digest updates keep the tag: the same image, rebuilt. Action digests stay manual, because a re-pointed tag is a classic supply chain attack.",
+      "matchDatasources": ["docker"],
+      "matchUpdateTypes": ["digest", "pinDigest"],
+      "automerge": true
+    },
+    {
+      "description": "Malware window before GitHub Actions are automerged.",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "minimumReleaseAge": "3 days"
+    }
   ],
   "osvVulnerabilityAlerts": true,
   "commitBodyTable": true,
