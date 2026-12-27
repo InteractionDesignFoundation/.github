@@ -18,9 +18,16 @@
   ],
   "packageRules": [
     {
-      "description": "Docker digest updates keep the tag: the same image, rebuilt. Action digests stay manual, because a re-pointed tag is a classic supply chain attack.",
+      "description": "Docker digest updates keep the tag: the same image, rebuilt.",
       "matchDatasources": ["docker"],
       "matchUpdateTypes": ["digest", "pinDigest"],
+      "automerge": true
+    },
+    {
+      "description": "A floating action tag (v2, v2.1) moves with every release, so its digest updates are automerged. A digest update of an exact version (v2.1.0) stays manual: such a tag must never move, and a re-pointed one is a classic supply chain attack.",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["digest"],
+      "matchCurrentValue": "/^v?\\d+(\\.\\d+)?$/",
       "automerge": true
     },
     {
